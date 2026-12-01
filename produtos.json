@@ -4,22 +4,6 @@
   "fundo": "fundo.jpg",
   "pecas": [
     {
-      "nome": "Calcinha Renda V",
-      "preco": 800,
-      "tamanhos": [
-        "L",
-        "XL"
-      ],
-      "descricao": "Renda floral com recorte em V atrás que valoriza as curvas e acabamento ondulado nas pernas. Material em algodão, macio e respirável, para usar o dia todo sem abrir mão da sensualidade. Kit com 6 cores: preto, nude, vermelho, bordô, azul royal e azul turquesa.",
-      "capa": "fotos/renda-v-1.jpg",
-      "fotos": [
-        "fotos/renda-v-1.jpg",
-        "fotos/renda-v-video.mp4",
-        "fotos/renda-v-2.jpg"
-      ],
-      "kit": null
-    },
-    {
       "nome": "Boxer Renda Desejo",
       "preco": 800,
       "tamanhos": [
@@ -104,6 +88,22 @@
         "fotos/semcostura-2.jpg",
         "fotos/semcostura-3.jpg",
         "fotos/semcostura-4.jpg"
+      ],
+      "kit": null
+    },
+    {
+      "nome": "Calcinha Renda V",
+      "preco": 800,
+      "tamanhos": [
+        "L",
+        "XL"
+      ],
+      "descricao": "Renda floral com recorte em V atrás que valoriza as curvas e acabamento ondulado nas pernas. Material em algodão, macio e respirável, para usar o dia todo sem abrir mão da sensualidade. Kit com 6 cores: preto, nude, vermelho, bordô, azul royal e azul turquesa.",
+      "capa": "fotos/renda-v-1.jpg",
+      "fotos": [
+        "fotos/renda-v-1.jpg",
+        "fotos/renda-v-2.jpg",
+        "fotos/renda-v-video.mp4"
       ],
       "kit": null
     },
