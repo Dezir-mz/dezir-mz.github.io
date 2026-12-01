@@ -73,6 +73,7 @@ h2{font-size:clamp(30px,4vw,42px);text-align:center;margin-bottom:24px}
 .pic{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:3/4;background:radial-gradient(circle at 50% 30%,#2b2324,#0d0b0b);display:grid;place-items:center;position:relative}
 .pic svg{width:62%;height:62%}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .count{position:absolute;top:10px;right:10px;background:rgba(13,11,11,.7);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
 .nav{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--ink);font-size:20px;cursor:pointer}
 .nav.l{left:8px}.nav.r{right:8px}
@@ -152,7 +153,7 @@ footer{padding-bottom:100px!important}
 .stack .count{top:auto;bottom:10px}
 @media(min-width:701px){.info{position:sticky;top:76px;align-self:start}}
 .dgal .pic{aspect-ratio:auto;height:min(52vh,460px);background:#f4f0ed}
-.dgal .pic img{object-fit:contain}
+.dgal .pic img,.dgal .pic video{object-fit:contain}
 .dgal .nav{display:block}
 @media(max-width:700px){.dgal{margin-inline:calc(-1*max(4vw,12px))}.dgal .gal{border-radius:0}.dgal .pic{height:min(42vh,380px)}}
 .qs.need,#sz.need{border-radius:10px;outline:2px solid var(--red);outline-offset:4px;animation:shake .4s}
@@ -409,7 +410,7 @@ const fmtNome = f => f === "kit" ? "Kit 6 peças" : "";
 const pedido = {};
 const svg = c => `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 8a6 6 0 1 1 6 6c-3 1-6 3-6 7" stroke="#c9a45c" stroke-width="2" fill="none"/><path d="M50 21L14 40h72z" stroke="#c9a45c" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M24 40c4 22 2 48-6 74h64c-8-26-10-52-6-74-8 6-18 8-26 8s-18-2-26-8z" fill="${esc(c)}"/></svg>`;
 const slidesDe = p => (p.fotos && p.fotos.length) ? p.fotos.map(f => ({img:f})) : (p.cores && p.cores.length ? p.cores : ["#d9cfc6"]).map(c => ({cor:c}));
-const vis = (s,alt) => s.img ? `<img src="${esc(s.img)}" alt="${esc(alt)}" loading="lazy">` : svg(s.cor);
+const vis = (s,alt) => s.img ? (/\.mp4$/i.test(s.img) ? `<video src="${esc(s.img)}" poster="${esc(s.img.replace(/\.mp4$/i,".jpg"))}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video>` : `<img src="${esc(s.img)}" alt="${esc(alt)}" loading="lazy">`) : svg(s.cor);
 
 const galeria = (p,i,id) => { const sl = slidesDe(p), n = sl.length;
   return `<div class="gal"><div class="slides" data-g="${id}">${sl.map((s,k) => `<div class="pic">${vis(s, p.nome+" — modelo "+(k+1))}</div>`).join("")}</div>
